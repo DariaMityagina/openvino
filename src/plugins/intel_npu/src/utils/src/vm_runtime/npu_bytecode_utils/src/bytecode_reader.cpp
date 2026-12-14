@@ -478,7 +478,7 @@ void printFunctionBody(intel_npu::vm::Span<uint8_t> body, size_t indentLevel = 0
             printInstruction("buffer.copy", {dstRegNum, srcRegNum});
             break;
         }
-        case OpCode::GET_TILES: {
+        case OpCode::GET_DEVICE_TILE_COUNT: {
             const auto dstRegNum = getOperand(body.begin(), 0);
             printInstruction("get_device_tile_count", {dstRegNum});
             break;

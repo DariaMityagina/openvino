@@ -745,7 +745,7 @@ class VMEngine {
     std::shared_ptr<BytecodeModule> _bytecodeModule;
     ConstantPool _constantPool;
     EngineState _state{};
-    // Tile count of the device, returned by GET_TILES
+    // Tile count of the device, returned by GET_DEVICE_TILE_COUNT
     uint32_t _tileCount = 1;
 
     // Advances the program counter by the given bytes
@@ -2435,7 +2435,7 @@ void VMEngine::execute(CallFrame entryFrame) {
             }
             break;
         }
-        case OpCode::GET_TILES: {
+        case OpCode::GET_DEVICE_TILE_COUNT: {
             const auto regNum = getOperand(pc, 0);
             frame.setReg(regNum, static_cast<int64_t>(_tileCount));
             NPU_VM_LOG_INFO("  get_device_tile_count reg[{}] = {}", regNum, _tileCount);
