@@ -1,5 +1,4 @@
-//
-// Copyright (C) 2026 Intel Corporation
+// Copyright (C) 2018-2026 Intel Corporation
 // SPDX-License-Identifier: Apache-2.0
 //
 
@@ -48,7 +47,7 @@ TEST_F(VirtualMachineInstructionTest, GetTilesReturnsDeviceTileCountFromLoadPara
                             .retv({0});
 
     const auto bytecode = BytecodeBuilder{}.addFunction(function).build();
-    ASSERT_EQ(npu_vm_parse_module(bytecode.data(), bytecode.size(), &module), NPU_VM_SUCCESS);
+    ASSERT_EQ(npu_vm_parse_module(bytecode.data(), static_cast<uint32_t>(bytecode.size()), &module), NPU_VM_SUCCESS);
     ASSERT_EQ(npu_vm_get_function_info(module, NPU_VM_MAIN_INFERENCE_FUNCTION_NAME, &funcInfo), NPU_VM_SUCCESS);
     ASSERT_EQ(npu_vm_new_engine(&engine), NPU_VM_SUCCESS);
 
